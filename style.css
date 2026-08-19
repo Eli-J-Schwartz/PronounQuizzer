@@ -44,7 +44,7 @@
     top: 70%;
     bottom: 1%;
     left: 1%;
-    right: 1%;
+    right: 50.5%;
 }
 
 #prompt_text {
@@ -164,5 +164,90 @@
     top: 70%;
     bottom: 1%;
     left: 1%;
+    right: 50.5%;
+}
+
+#customization_button {
+    background-color: rgba(211, 211, 211, 0.1);
+    border-radius: 10px;
+    border: medium solid lightgrey;
+    color: white;
+
+    top: 70%;
+    bottom: 1%;
+    left: 50.5%;
     right: 1%;
+}
+
+#customization_text {
+    background-color: rgba(255, 255, 0, 0.1);
+    border-radius: 10px;
+    border: medium solid yellow;
+    color: white;
+    
+    top: 1%;
+    bottom: 80%;
+    left: 1%;
+    right: 1%;
+}
+
+#finish_button {
+    background-color: rgba(211, 211, 211, 0.1);
+    border-radius: 10px;
+    border: medium solid lightgrey;
+    color: white;
+
+    top: 80%;
+    bottom: 1%;
+    left: 1%;
+    right: 1%;
+}
+
+#friend_list {
+    background-color: rgba(211, 211, 211, 0.1);
+    border-radius: 10px;
+    border: medium solid lightgrey;
+    color: white;
+
+    display: grid;
+    overflow: auto;
+    grid-template-columns: 50% 50%;
+    grid-auto-rows: 30%;
+    
+    top: 21%;
+    bottom: 21%;
+    left: 1%;
+    right: 1%;
+
+    justify-items: center
+}
+
+#friend_name {
+    background-color: rgba(211, 211, 211, 0.1);
+    border-radius: 10px;
+    border: medium solid lightgrey;
+    color: white;
+
+    width: 95%;
+    height: 90%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#friend_pronouns {
+    background-color: rgba(211, 211, 211, 0.1);
+    border-radius: 10px;
+    border: medium solid lightgrey;
+    color: white;
+
+    width: 95%;
+    height: 90%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }

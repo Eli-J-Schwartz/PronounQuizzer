@@ -5,7 +5,7 @@ pronoun_list = {
   "Gideon": "They/Them",
   "Teddy": "He/Him",
   "Will": "He/Him",
-  "Ashely": "She/Her",
+  "Ashley": "She/Her",
   "Lily": "She/Her"
 }
 
@@ -42,8 +42,14 @@ function start_screen() {
   start_button.className = "text center_everything"
   start_button.innerText = "Press to Start"
   start_button.onclick = function () { ask_question() }
+
+  customization_button = document.createElement("button")
+  customization_button.id = "customization_button"
+  customization_button.className = "text center_everything"
+  customization_button.innerText = "Customize Friendlist"
+  customization_button.onclick = function () { customization_screen() }
   
-  game_container.replaceChildren(welcome_text, start_button)
+  game_container.replaceChildren(welcome_text, start_button, customization_button)
   
   initialize_order()
 }
@@ -123,9 +129,69 @@ function finish_screen() {
   restart_button.innerText = "Go Again"
   restart_button.onclick = function () { ask_question() }
   
-  game_container.replaceChildren(finish_text, restart_button)
+  customization_button = document.createElement("button")
+  customization_button.id = "customization_button"
+  customization_button.className = "text center_everything"
+  customization_button.innerText = "Customize Friendlist"
+  customization_button.onclick = function () { customization_screen() }
+  
+  game_container.replaceChildren(finish_text, restart_button, customization_button)
   
   initialize_order()
+}
+
+function customization_screen() {
+  customization_text = document.createElement("div")
+  customization_text.className = "text center_everything"
+  customization_text.id = "customization_text"
+  customization_text.innerText = "Customize your friendlist."
+
+  friend_list = document.createElement("div")
+  friend_list.className = "center_everything"
+  friend_list.id = "friend_list"
+
+  friend_names = Object.keys(pronoun_list)
+  for (let i = 0; i < friend_names.length; i++) {
+    friend_name = document.createElement("div")
+    friend_name.className = "text"
+    friend_name.id = "friend_name"
+    friend_name.innerText = friend_names[i]
+
+    friend_list.appendChild(friend_name)
+    
+    friend_pronouns = document.createElement("div")
+    friend_pronouns.className = "text"
+    friend_pronouns.id = "friend_pronouns"
+    friend_pronouns.innerText = pronoun_list[friend_names[i]]
+    switch (pronoun_list[friend_names[i]]) {
+      case "He/Him":
+        friend_pronouns.style.border = "medium solid royalblue";
+        friend_pronouns.style.backgroundColor = "rgba(65, 105, 225, 0.1)";
+        break;
+      case "She/Her":
+        friend_pronouns.style.border = "medium solid deeppink";
+        friend_pronouns.style.backgroundColor = "rgba(255, 20, 147, 0.1)";
+        break;
+      case "They/Them":
+        friend_pronouns.style.border = "medium solid limegreen";
+        friend_pronouns.style.backgroundColor = "rgba(50, 205, 50, 0.1)";
+        break;
+      case "Other":
+        friend_pronouns.style.border = "medium solid lightgrey";
+        friend_pronouns.style.backgroundColor = "rgba(211, 211, 211, 0.1)";
+        break;
+    }
+
+    friend_list.appendChild(friend_pronouns)
+  }
+  
+  finish_button = document.createElement("div")
+  finish_button.className = "text center_everything"
+  finish_button.id = "finish_button"
+  finish_button.innerText = "Finish customization."
+  finish_button.onclick = function () { start_screen() }
+
+  game_container.replaceChildren(customization_text, friend_list, finish_button)
 }
 
 start_screen()
