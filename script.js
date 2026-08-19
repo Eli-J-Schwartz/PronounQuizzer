@@ -1,13 +1,37 @@
-pronoun_list = {
-  "Heidi": "She/Her",
-  "Eric": "He/Him",
-  "Noah": "He/Him",
-  "Gideon": "They/Them",
-  "Teddy": "He/Him",
-  "Will": "He/Him",
-  "Ashley": "She/Her",
-  "Lily": "She/Her"
-}
+friend_list = [
+  {
+    name: "Heidi",
+    pronouns: "She/Her"
+  },
+  {
+    name: "Eric",
+    pronouns: "He/Him"
+  },
+  {
+    name: "Noah",
+    pronouns: "He/Him"
+  },
+  {
+    name: "Gideon",
+    pronouns: "They/Them"
+  },
+  {
+    name: "Teddy",
+    pronouns: "He/Him"
+  },
+  {
+    name: "Will",
+    pronouns: "He/Him"
+  },
+  {
+    name: "Ashley",
+    pronouns: "She/Her"
+  },
+  {
+    name: "Lily",
+    pronouns: "She/Her"
+  }
+]
 
 const game_container = document.getElementById("game_container")
 
@@ -17,15 +41,20 @@ var current_index = 0
 var total_correct = 0
 
 function initialize_order() {
-  current_prompt_order = Object.keys(pronoun_list)
+  current_prompt_order = friend_list.map((friend) => friend.name)
+  current_response_order = friend_list.map((friend) => friend.pronouns)
   shuffle_index = current_prompt_order.length
   while (shuffle_index > 0) {
     swap_index = Math.floor(Math.random() * shuffle_index)
     shuffle_index--
+    
     temp = current_prompt_order[swap_index]
     current_prompt_order[swap_index] = current_prompt_order[shuffle_index]
     current_prompt_order[shuffle_index] = temp
-    current_response_order[shuffle_index] = pronoun_list[temp]
+    
+    temp = current_response_order[swap_index]
+    current_response_order[swap_index] = current_response_order[shuffle_index]
+    current_response_order[shuffle_index] = temp
   }
   current_index = 0
   total_correct = 0
@@ -146,24 +175,23 @@ function customization_screen() {
   customization_text.id = "customization_text"
   customization_text.innerText = "Customize your friendlist."
 
-  friend_list = document.createElement("div")
-  friend_list.className = "center_everything"
-  friend_list.id = "friend_list"
+  customization_friend_list = document.createElement("div")
+  customization_friend_list.className = "center_everything"
+  customization_friend_list.id = "friend_list"
 
-  friend_names = Object.keys(pronoun_list)
-  for (let i = 0; i < friend_names.length; i++) {
+  for (let i = 0; i < friend_list.length; i++) {
     friend_name = document.createElement("div")
     friend_name.className = "text"
     friend_name.id = "friend_name"
-    friend_name.innerText = friend_names[i]
+    friend_name.innerText = friend_list[i].name
 
-    friend_list.appendChild(friend_name)
+    customization_friend_list.appendChild(friend_name)
     
     friend_pronouns = document.createElement("div")
     friend_pronouns.className = "text"
     friend_pronouns.id = "friend_pronouns"
-    friend_pronouns.innerText = pronoun_list[friend_names[i]]
-    switch (pronoun_list[friend_names[i]]) {
+    friend_pronouns.innerText = friend_list[i].pronouns
+    switch (friend_list[i].pronouns) {
       case "He/Him":
         friend_pronouns.style.border = "medium solid royalblue";
         friend_pronouns.style.backgroundColor = "rgba(65, 105, 225, 0.1)";
@@ -182,7 +210,7 @@ function customization_screen() {
         break;
     }
 
-    friend_list.appendChild(friend_pronouns)
+    customization_friend_list.appendChild(friend_pronouns)
   }
   
   finish_button = document.createElement("div")
@@ -191,7 +219,7 @@ function customization_screen() {
   finish_button.innerText = "Finish customization."
   finish_button.onclick = function () { start_screen() }
 
-  game_container.replaceChildren(customization_text, friend_list, finish_button)
+  game_container.replaceChildren(customization_text, customization_friend_list, finish_button)
 }
 
 start_screen()
