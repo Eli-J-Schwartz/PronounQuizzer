@@ -1,37 +1,41 @@
-friend_list = [
-  {
-    name: "Heidi",
-    pronouns: "She/Her"
-  },
-  {
-    name: "Eric",
-    pronouns: "He/Him"
-  },
-  {
-    name: "Noah",
-    pronouns: "He/Him"
-  },
-  {
-    name: "Gideon",
-    pronouns: "They/Them"
-  },
-  {
-    name: "Teddy",
-    pronouns: "He/Him"
-  },
-  {
-    name: "Will",
-    pronouns: "He/Him"
-  },
-  {
-    name: "Ashley",
-    pronouns: "She/Her"
-  },
-  {
-    name: "Lily",
-    pronouns: "She/Her"
-  }
-]
+if (localStorage.getItem("friend_list") != null) {
+  friend_list = JSON.parse(localStorage.getItem("friend_list"))
+} else {
+  friend_list = [
+    {
+      name: "Heidi",
+      pronouns: "She/Her"
+    },
+    {
+      name: "Eric",
+      pronouns: "He/Him"
+    },
+    {
+      name: "Noah",
+      pronouns: "He/Him"
+    },
+    {
+      name: "Gideon",
+      pronouns: "They/Them"
+    },
+    {
+      name: "Teddy",
+      pronouns: "He/Him"
+    },
+    {
+      name: "Will",
+      pronouns: "He/Him"
+    },
+    {
+      name: "Ashley",
+      pronouns: "She/Her"
+    },
+    {
+      name: "Lily",
+      pronouns: "She/Her"
+    }
+  ]
+}
 
 const game_container = document.getElementById("game_container")
 
@@ -230,6 +234,7 @@ function customization_screen() {
       pronoun_selector = document.getElementById("friend_pronouns_" + i)
       friend_list[i].pronouns = pronoun_selector.options[pronoun_selector.selectedIndex].value
     }
+    localStorage.setItem("friend_list", JSON.stringify(friend_list))
     start_screen()
   }
 
