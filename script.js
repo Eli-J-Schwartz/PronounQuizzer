@@ -180,36 +180,32 @@ function customization_screen() {
   customization_friend_list.id = "friend_list"
 
   for (let i = 0; i < friend_list.length; i++) {
-    friend_name = document.createElement("div")
-    friend_name.className = "text"
-    friend_name.id = "friend_name"
-    friend_name.innerText = friend_list[i].name
+    friend_name = document.createElement("input")
+    friend_name.className = "text friend_name"
+    friend_name.id = "friend_name_" + i
+    friend_name.value = friend_list[i].name
 
     customization_friend_list.appendChild(friend_name)
     
     friend_pronouns = document.createElement("div")
     friend_pronouns.className = "text"
-    friend_pronouns.id = "friend_pronouns"
-    friend_pronouns.innerText = friend_list[i].pronouns
     switch (friend_list[i].pronouns) {
       case "He/Him":
-        friend_pronouns.style.border = "medium solid royalblue";
-        friend_pronouns.style.backgroundColor = "rgba(65, 105, 225, 0.1)";
+        friend_pronouns.className = "text friend_pronouns friend_pronouns_he_him"
         break;
       case "She/Her":
-        friend_pronouns.style.border = "medium solid deeppink";
-        friend_pronouns.style.backgroundColor = "rgba(255, 20, 147, 0.1)";
+        friend_pronouns.className = "text friend_pronouns friend_pronouns_she_her"
         break;
       case "They/Them":
-        friend_pronouns.style.border = "medium solid limegreen";
-        friend_pronouns.style.backgroundColor = "rgba(50, 205, 50, 0.1)";
+        friend_pronouns.className = "text friend_pronouns friend_pronouns_they_them"
         break;
       case "Other":
-        friend_pronouns.style.border = "medium solid lightgrey";
-        friend_pronouns.style.backgroundColor = "rgba(211, 211, 211, 0.1)";
+        friend_pronouns.className = "text friend_pronouns friend_pronouns_other"
         break;
     }
-
+    friend_pronouns.id = "friend_pronouns_" + i
+    friend_pronouns.innerText = friend_list[i].pronouns
+    
     customization_friend_list.appendChild(friend_pronouns)
   }
   
@@ -217,7 +213,12 @@ function customization_screen() {
   finish_button.className = "text center_everything"
   finish_button.id = "finish_button"
   finish_button.innerText = "Finish customization."
-  finish_button.onclick = function () { start_screen() }
+  finish_button.onclick = function () {
+    for (let i = 0; i < friend_list.length; i++) {
+      friend_list[i].name = document.getElementById("friend_name_" + i).value
+    }
+    start_screen()
+  }
 
   game_container.replaceChildren(customization_text, customization_friend_list, finish_button)
 }

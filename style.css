@@ -222,7 +222,7 @@
     justify-items: center
 }
 
-#friend_name {
+.friend_name {
     background-color: rgba(211, 211, 211, 0.1);
     border-radius: 10px;
     border: medium solid lightgrey;
@@ -237,10 +237,8 @@
     text-align: center;
 }
 
-#friend_pronouns {
-    background-color: rgba(211, 211, 211, 0.1);
+.friend_pronouns{
     border-radius: 10px;
-    border: medium solid lightgrey;
     color: white;
 
     width: 95%;
@@ -250,4 +248,24 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+}
+
+.friend_pronouns_he_him {
+    border: medium solid royalblue;
+    background-color: rgba(65, 105, 225, 0.1);
+}
+
+.friend_pronouns_she_her {
+    border: medium solid deeppink;
+    background-color: rgba(255, 20, 147, 0.1);
+}
+
+.friend_pronouns_they_them {
+    border: medium solid limegreen;
+    background-color: rgba(50, 205, 50, 0.1);
+}
+
+.friend_pronouns_other {
+    border: medium solid lightgrey;
+    background-color: rgba(211, 211, 211, 0.1);
 }
