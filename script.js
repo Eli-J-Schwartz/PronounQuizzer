@@ -187,7 +187,7 @@ function customization_screen() {
 
     customization_friend_list.appendChild(friend_name)
     
-    friend_pronouns = document.createElement("div")
+    friend_pronouns = document.createElement("select")
     friend_pronouns.className = "text"
     switch (friend_list[i].pronouns) {
       case "He/Him":
@@ -204,7 +204,18 @@ function customization_screen() {
         break;
     }
     friend_pronouns.id = "friend_pronouns_" + i
-    friend_pronouns.innerText = friend_list[i].pronouns
+
+    for (let pronoun_set of ["He/Him", "She/Her", "They/Them", "Other"]) {
+      option = document.createElement("option")
+      option.innerText = pronoun_set
+      option.value = pronoun_set
+
+      if (friend_list[i].pronouns == pronoun_set) {
+        option.selected = true
+      }
+      
+      friend_pronouns.appendChild(option)
+    }
     
     customization_friend_list.appendChild(friend_pronouns)
   }
@@ -216,6 +227,8 @@ function customization_screen() {
   finish_button.onclick = function () {
     for (let i = 0; i < friend_list.length; i++) {
       friend_list[i].name = document.getElementById("friend_name_" + i).value
+      pronoun_selector = document.getElementById("friend_pronouns_" + i)
+      friend_list[i].pronouns = pronoun_selector.options[pronoun_selector.selectedIndex].value
     }
     start_screen()
   }

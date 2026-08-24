@@ -235,9 +235,10 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+    box-sizing: border-box;
 }
 
-.friend_pronouns{
+.friend_pronouns {
     border-radius: 10px;
     color: white;
 
@@ -250,22 +251,22 @@
     text-align: center;
 }
 
-.friend_pronouns_he_him {
+.friend_pronouns:has(> option[value="He/Him"]:checked) {
     border: medium solid royalblue;
     background-color: rgba(65, 105, 225, 0.1);
 }
 
-.friend_pronouns_she_her {
+.friend_pronouns:has(> option[value="She/Her"]:checked) {
     border: medium solid deeppink;
     background-color: rgba(255, 20, 147, 0.1);
 }
 
-.friend_pronouns_they_them {
+.friend_pronouns:has(> option[value="They/Them"]:checked) {
     border: medium solid limegreen;
     background-color: rgba(50, 205, 50, 0.1);
 }
 
-.friend_pronouns_other {
+.friend_pronouns:has(> option[value="Other"]:checked) {
     border: medium solid lightgrey;
     background-color: rgba(211, 211, 211, 0.1);
 }
