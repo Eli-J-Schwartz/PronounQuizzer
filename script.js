@@ -1,40 +1,7 @@
 if (localStorage.getItem("friend_list") != null) {
   friend_list = JSON.parse(localStorage.getItem("friend_list"))
 } else {
-  friend_list = [
-    {
-      name: "Heidi",
-      pronouns: "She/Her"
-    },
-    {
-      name: "Eric",
-      pronouns: "He/Him"
-    },
-    {
-      name: "Noah",
-      pronouns: "He/Him"
-    },
-    {
-      name: "Gideon",
-      pronouns: "They/Them"
-    },
-    {
-      name: "Teddy",
-      pronouns: "He/Him"
-    },
-    {
-      name: "Will",
-      pronouns: "He/Him"
-    },
-    {
-      name: "Ashley",
-      pronouns: "She/Her"
-    },
-    {
-      name: "Lily",
-      pronouns: "She/Her"
-    }
-  ]
+  friend_list = []
 }
 
 const game_container = document.getElementById("game_container")
@@ -173,6 +140,34 @@ function finish_screen() {
   initialize_order()
 }
 
+function make_friend_input(i, customization_friend_list, add_friend_button) {
+  friend_name = document.createElement("input")
+  friend_name.className = "text friend_name"
+  friend_name.id = "friend_name_" + i
+  friend_name.value = i < friend_list.length ? friend_list[i].name : ""
+  friend_name.placeholder = "Enter Name"
+
+  customization_friend_list.insertBefore(friend_name, add_friend_button)
+  
+  friend_pronouns = document.createElement("select")
+  friend_pronouns.className = "text friend_pronouns"
+  friend_pronouns.id = "friend_pronouns_" + i
+
+  for (let pronoun_set of ["He/Him", "She/Her", "They/Them", "Other"]) {
+    option = document.createElement("option")
+    option.innerText = pronoun_set
+    option.value = pronoun_set
+    
+    if (i < friend_list.length && friend_list[i].pronouns == pronoun_set) {
+      option.selected = true
+    }
+    
+    friend_pronouns.appendChild(option)
+  }
+  
+  customization_friend_list.insertBefore(friend_pronouns, add_friend_button)
+}
+
 function customization_screen() {
   customization_text = document.createElement("div")
   customization_text.className = "text center_everything"
@@ -182,46 +177,19 @@ function customization_screen() {
   customization_friend_list = document.createElement("div")
   customization_friend_list.className = "center_everything"
   customization_friend_list.id = "friend_list"
+  
+  add_friend_button = document.createElement("button")
+  add_friend_button.className = "text"
+  add_friend_button.id = "add_friend_button"
+  add_friend_button.innerText = "Add friend."
+  add_friend_button.onclick = function () {
+    make_friend_input(friend_list.length, customization_friend_list, add_friend_button)
+    friend_list[friend_list.length] = {name: "", pronouns: ""}
+  }
+  customization_friend_list.appendChild(add_friend_button)
 
   for (let i = 0; i < friend_list.length; i++) {
-    friend_name = document.createElement("input")
-    friend_name.className = "text friend_name"
-    friend_name.id = "friend_name_" + i
-    friend_name.value = friend_list[i].name
-
-    customization_friend_list.appendChild(friend_name)
-    
-    friend_pronouns = document.createElement("select")
-    friend_pronouns.className = "text"
-    switch (friend_list[i].pronouns) {
-      case "He/Him":
-        friend_pronouns.className = "text friend_pronouns friend_pronouns_he_him"
-        break;
-      case "She/Her":
-        friend_pronouns.className = "text friend_pronouns friend_pronouns_she_her"
-        break;
-      case "They/Them":
-        friend_pronouns.className = "text friend_pronouns friend_pronouns_they_them"
-        break;
-      case "Other":
-        friend_pronouns.className = "text friend_pronouns friend_pronouns_other"
-        break;
-    }
-    friend_pronouns.id = "friend_pronouns_" + i
-
-    for (let pronoun_set of ["He/Him", "She/Her", "They/Them", "Other"]) {
-      option = document.createElement("option")
-      option.innerText = pronoun_set
-      option.value = pronoun_set
-
-      if (friend_list[i].pronouns == pronoun_set) {
-        option.selected = true
-      }
-      
-      friend_pronouns.appendChild(option)
-    }
-    
-    customization_friend_list.appendChild(friend_pronouns)
+    make_friend_input(i, customization_friend_list, add_friend_button)
   }
   
   finish_button = document.createElement("div")
